@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Bola Yes No</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>⚽ Mau main bola nggak? ⚽</h1>
+    <img id="gif" src="https://media.giphy.com/media/3o7abKhOpu0NwenH3O/giphy.gif" alt="bola">
+    <p id="pesan">Jawab yang jujur ya...</p>
+    <div class="buttons">
+      <button id="yesBtn">YES 🔥</button>
+      <button id="noBtn">NO 😢</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  max-width: 400px;
+}
+
+h1 {
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+}
+
+#gif {
+  width: 250px;
+  height: 250px;
+  border-radius: 15px;
+  margin: 1rem 0;
+  object-fit: cover;
+}
+
+#pesan {
+  font-size: 1.1rem;
+  margin: 1rem 0;
+  min-height: 50px;
+}
+
+.buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+button {
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background: #4CAF50;
+  color: white;
+}
+
+#yesBtn:hover {
+  background: #45a049;
+  transform: scale(1.1);
+}
+
+#noBtn {
+  background: #f44336;
+  color: white;
+  position: relative;
+}
+
+#noBtn:hover {
+  background: #da190b;
+}const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const pesan = document.getElementById('pesan');
+const gif = document.getElementById('gif');
+
+const noPesan = [
+  "Yakin gamau? 🤔",
+  "Ayolah sekali aja 😭",
+  "Nanti nyesel loh...",
+  "Masa iya gamau sih 😤",
+  "Klik YES aja udah 😂"
+];
+
+const yesGif = "https://media.giphy.com/media/l0HlOvJ7yaacpuSas/giphy.gif"; // gembira
+const noGif = "https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif"; // sedih
+
+yesBtn.addEventListener('click', () => {
+  pesan.innerHTML = "GASS MAIN BOLA! ⚽🔥🔥";
+  gif.src = yesGif;
+  noBtn.style.display = 'none';
+  yesBtn.textContent = "SIAP BERANGKAT!";
+});
+
+let noCount = 0;
+noBtn.addEventListener('mouseover', () => {
+  // Tombol "NO" kabur-kaburan biar susah diklik 😂
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 200 - 100;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+noBtn.addEventListener('click', () => {
+  pesan.innerHTML = noPesan[noCount % noPesan.length];
+  gif.src = noGif;
+  noCount++;
+  if (noCount > 4) {
+    noBtn.style.display = 'none';
+    pesan.innerHTML = "Udah deh ngaku aja mau main 🤣 Klik YES!";
+  }
+});# ⚽ Main Bola Yes/No
+
+Website iseng buat nanya temen "Mau main bola nggak?" dengan tombol YES dan NO yang kabur-kaburan.
+
+### Fitur
+- Tombol YES → Langsung gass main bola 🔥
+- Tombol NO → Kabur + ngerayu biar klik YES 😂
+- GIF animasi biar rame
+
+### Cara Pakai
+1. Clone repo ini
+2. Buka `index.html` di browser
+3. Kirim link ke temen yang susah diajak main bola
+
+### Demo
+Langsung host gratis pake GitHub Pages: Settings → Pages → Deploy from branch
+
+Dibuat buat lucu-lucuan. PR diterima ya! 
